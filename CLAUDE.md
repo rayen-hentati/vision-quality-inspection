@@ -20,5 +20,20 @@ PLC / microcontroller, and a dashboard supervises it. See `README.md`, `ROADMAP.
 
 ## Stack
 
-Python 3.11, OpenCV, Ultralytics YOLO, FastAPI, SQLite, pytest; dashboard React or Streamlit
-(Sprint 0 decision); Arduino/ESP32 (serial) or OpenPLC / Factory I/O (Modbus TCP).
+Python 3.11, OpenCV, Ultralytics YOLO (trained on the laptop's RTX 4050), FastAPI, SQLite,
+pytest; dashboard React (Vite + TypeScript); OpenPLC over Modbus TCP in simulation,
+Arduino/ESP32 over serial for the real servo.
+
+Part inspected: small bottles with a cap. Classes: OK, `cap_missing`, `cap_tilted`,
+`label_missing` (pending supervisor confirmation).
+
+## Running
+
+```
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+pytest
+```
+
+Heavy dependencies (Ultralytics / PyTorch with CUDA) are added in Sprint 2, not before.

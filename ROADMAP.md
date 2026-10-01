@@ -1,22 +1,24 @@
 # Roadmap
 
-Weeks are relative (W1 = first working week). Adjust once the deadline is known.
+Weeks are relative (W1 = first working week, starting 2026-10-01). Deadline to be decided;
+adjust the weeks once it is known.
 Tick a box only when the item works **and** is committed.
 
 ## Sprint 0 — Setup and decisions (W1)
 
 - [x] Repository created (private), README, roadmap, journal
-- [ ] Fill in deadline, team and supervisor in the README
-- [ ] Validate the scope with the supervisor (what counts as a "defect", which parts)
-- [ ] Choose the part and the defect types (e.g. bottle caps: missing / tilted; printed parts: crack / missing hole)
-- [ ] Decide dashboard tech: React or Streamlit
-- [ ] Decide simulation tool: recorded videos only, Factory I/O (check licence / trial), OpenPLC
-- [ ] Python 3.11 venv, `requirements.txt`, pytest running on an empty test
+- [ ] Fill in team and supervisor in the README (deadline: to be decided)
+- [ ] Validate the scope with the supervisor (proposal: visible defects, one top/side camera, one bottle at a time, fixed lighting)
+- [x] Choose the part and the defect types: small bottles with cap — `cap_missing`, `cap_tilted`, `label_missing` (to confirm with the supervisor)
+- [x] Decide dashboard tech: React (Vite + TypeScript) — live stream and real-time alerts are simpler than in Streamlit
+- [x] Decide simulation tool: recorded videos of real bottles for vision + OpenPLC (Modbus TCP) for the reject; Factory I/O optional, for the demo only
+- [x] Python 3.11 venv, `requirements.txt`, pytest running on a smoke test
 
 ## Sprint 1 — Dataset (W2–W3)
 
-- [ ] Collect images: own photos of real parts and/or a public dataset (note licence in `training/README.md`)
-- [ ] Label OK / defect classes (Roboflow, CVAT or Label Studio)
+- [ ] Buy / collect bottles (~10–20 of the same model) and set up a fixed photo spot (same background, same lighting)
+- [ ] Collect images: a few hundred photos per class, varied positions (note any public data and its licence in `training/README.md`)
+- [ ] Label the classes (Roboflow, CVAT or Label Studio)
 - [ ] Train / val / test split, fixed and documented
 - [ ] Record 3+ test videos of parts passing (the repeatable "simulation")
 

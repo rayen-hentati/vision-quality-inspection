@@ -8,14 +8,24 @@ part as **OK** or **NOK** (defective) in real time. For a NOK part, the system s
 that ejects the part. A web **supervision dashboard** shows the live video, OK/NOK counts,
 defect rate, inspection history and alerts.
 
-Simulation first (recorded videos, Factory I/O, OpenPLC), real hardware at the end.
+**Inspected part**: small plastic bottles (~33 cl) with a cap. Defect types (to confirm
+with the supervisor):
+
+| Class | Meaning |
+|---|---|
+| OK | cap present and straight, label present |
+| `cap_missing` | no cap |
+| `cap_tilted` | cap loose / not straight |
+| `label_missing` | no label |
+
+Simulation first (recorded videos of real bottles + OpenPLC), real hardware at the end.
 
 | | |
 |---|---|
 | Student | Rayen El Hentati |
 | Team | _[alone / with …]_ |
 | Supervisor | _[name]_ |
-| Deadline | _[date]_ |
+| Deadline | to be decided |
 | Status | Sprint 0 — project setup |
 
 ## Architecture (overview)
@@ -44,18 +54,18 @@ Details: [docs/architecture.md](docs/architecture.md).
 | Layer | Choice |
 |---|---|
 | Vision | Python 3.11, OpenCV, Ultralytics YOLO |
-| Compute | PC first, Raspberry Pi as an option at the end (to be measured) |
+| Compute | Laptop with NVIDIA RTX 4050 (6 GB) for training and inference; Raspberry Pi as an option at the end (to be measured) |
 | Camera | USB webcam (+ recorded videos for repeatable tests) |
-| Actuator | Arduino/ESP32 over serial, or OpenPLC / Factory I/O over Modbus TCP; servo |
+| Actuator | Simulation: OpenPLC over Modbus TCP. Hardware: Arduino/ESP32 over serial; servo pusher |
 | Backend | FastAPI, SQLite (inspection history) |
-| Dashboard | React (Vite) — or Streamlit, decided in Sprint 0 |
+| Dashboard | React (Vite) + TypeScript |
 | Tests | pytest |
 
 ## Repository layout (planned)
 
 ```
 .
-├── README.md  ROADMAP.md  CLAUDE.md
+├── README.md  ROADMAP.md  CLAUDE.md  pyproject.toml  requirements*.txt
 ├── docs/            architecture.md, journal.md (weekly progress), report material
 ├── vision/          capture, inference, decision, reject scheduler
 ├── actuator/        ActuatorDriver interface + sim / serial / modbus drivers
@@ -75,4 +85,13 @@ Folders are created as each sprint needs them.
 
 ## Running
 
-Nothing to run yet (Sprint 0). Instructions are added here as soon as there is code.
+Requires Python 3.11 (Windows / PowerShell shown).
+
+```
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+pytest
+```
+
+Only a smoke test exists so far (Sprint 0).

@@ -28,18 +28,30 @@ Template:
   PLC / microcontroller, supervision dashboard.
 - Private GitHub repository created with README, roadmap and this journal.
 
+- Python 3.11 environment and pytest smoke test working.
+
 **Problems / blockers**
-- Deadline, team and supervisor still to fill in.
+- Deadline not fixed yet; team and supervisor still to fill in.
+- Scope and defect types still to be confirmed by the supervisor.
 
 **Decisions** (and why)
-- Simulation first (recorded videos, OpenPLC / Factory I/O), real hardware at the end:
-  the model and the software can be tested without the bench.
+- Part: small plastic bottles with a cap; defects `cap_missing`, `cap_tilted`,
+  `label_missing`. Cheap, defects are easy to make on purpose and clearly visible, and a
+  servo can push a bottle off easily.
+- Dashboard: React (Vite + TypeScript) rather than Streamlit: live video and real-time
+  alerts are much simpler.
+- Simulation: recorded videos of the real bottles for the vision side (the model sees the
+  same parts it was trained on) + OpenPLC over Modbus TCP for the reject signal (free).
+  Factory I/O optional, only to illustrate a conveyor in the demo (paid, and its sensors
+  do not give real camera images).
+- Training on the laptop GPU (RTX 4050, 6 GB).
+- Simulation first, real hardware at the end: the model and the software can be tested
+  without the bench.
 - Every hardware piece (camera, actuator) sits behind an interface, so switching from
   simulation to real hardware means adding one driver, not rewriting the code.
 
 **Next week**
 - Meet the supervisor: validate scope, part and defect types.
-- Decide dashboard tech and simulation tool.
-- Start collecting images.
+- Get the bottles, set up the photo spot, start collecting images.
 
 **Hours spent**: ~2
