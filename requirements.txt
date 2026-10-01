@@ -1,0 +1,3 @@
+# Runtime dependencies. Ultralytics / PyTorch (CUDA) are added in Sprint 2.
+numpy>=1.26,<3
+opencv-python>=4.9,<5

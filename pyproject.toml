@@ -1,0 +1,8 @@
+[project]
+name = "vision-quality-inspection"
+version = "0.1.0"
+description = "Vision-based quality inspection: YOLO defect detection, PLC reject signal, supervision dashboard"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
