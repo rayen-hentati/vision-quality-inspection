@@ -21,6 +21,32 @@ Template:
 
 ---
 
+## Week 1 — 2026-10-02 (in progress)
+
+**Done**
+- Two public datasets found on Roboflow Universe and downloaded (VisionPack bottle-cap,
+  MIT; Bottle Defect Detection, CC BY 4.0).
+- `training/build_dataset.py` merges them into our 5 classes; documented in
+  `training/README.md`.
+
+**Problems / blockers**
+- VisionPack had no downloadable version: forked into our workspace and exported.
+- Bottle Defect's "716 images" are 262 originals + augmented copies.
+- `cap_tilted` has only 66 training boxes; validation is tiny for `label` / `bottle`.
+
+**Decisions** (and why)
+- Merge on the PC with a script rather than in Roboflow: free, repeatable, explainable.
+- Five classes: `cap_ok`, `cap_missing`, `cap_tilted`, `label`, `bottle`. "Label
+  missing" = a bottle with no label inside it (no source labels it directly).
+- Images with a dropped class are skipped entirely; `crumbled` mapped to `bottle`
+  instead of dropped (dropping it removed almost half of that dataset).
+
+**Next**
+- Get bottles, photograph them (tilted caps first).
+- Sprint 2: first YOLO training on the merged dataset.
+
+---
+
 ## Week 0 — 2026-10-01
 
 **Done**

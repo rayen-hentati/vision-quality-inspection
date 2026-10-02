@@ -16,6 +16,7 @@ Tick a box only when the item works **and** is committed.
 
 ## Sprint 1 — Dataset (W2–W3)
 
+- [x] Public datasets merged into our 5 classes (`cap_ok`, `cap_missing`, `cap_tilted`, `label`, `bottle`): VisionPack + Bottle Defect Detection, see `training/README.md`
 - [ ] Buy / collect bottles (~10–20 of the same model) and set up a fixed photo spot (same background, same lighting)
 - [ ] Collect images: a few hundred photos per class, varied positions (note any public data and its licence in `training/README.md`)
 - [ ] Label the classes (Roboflow, CVAT or Label Studio)
