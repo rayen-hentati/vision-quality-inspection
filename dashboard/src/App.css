@@ -1,0 +1,164 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #070d18;
+  color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #22d3ee;
+  font-family: ui-monospace, monospace;
+}
+
+h1, h2 {
+  margin: 4px 0 0;
+}
+
+.actions, .filters {
+  display: flex;
+  gap: 10px;
+}
+
+button, .btn-secondary {
+  background: #22d3ee;
+  color: #06101c;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-secondary, .filters button {
+  background: #132036;
+  color: #e2e8f0;
+  border: 1px solid #243652;
+}
+
+.filters button.active {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.card, .panel {
+  background: #0d1729;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card span {
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: ui-monospace, monospace;
+}
+
+.card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.card.ok strong, .text-ok {
+  color: #10b981;
+}
+
+.card.nok strong, .text-nok {
+  color: #f87171;
+}
+
+.card.warn strong {
+  color: #fbbf24;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+
+.feed {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1b283f;
+  color: #fbbf24;
+}
+
+.alert-list {
+  padding-left: 18px;
+  color: #fca5a5;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+@media (max-width: 820px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}

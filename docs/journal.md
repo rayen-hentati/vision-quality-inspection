@@ -21,6 +21,24 @@ Template:
 
 ---
 
+## Week 2 — 2026-12-07
+
+**Done**
+- Implemented full end-to-end software architecture across `vision/`, `actuator/`, `backend/`, `firmware/`, and `dashboard/`:
+  - `FrameSource` (`SyntheticConveyorSource`, `VideoFileSource`, `WebcamSource`) & `Detector` (`SyntheticBottleDetector`, `YoloDetector`).
+  - `TriggerZoneEvaluator` guaranteeing one OK/NOK verdict per bottle plus fail-safe NOK alerts on stale/low-confidence/broken inference.
+  - `ActuatorDriver` (`SimActuatorDriver`, `SerialActuatorDriver`, `ModbusActuatorDriver`), `RejectScheduler`, and ESP32 servo firmware sketch.
+  - FastAPI + SQLite backend (`backend/app.py`, `backend/store.py`) and React + TypeScript supervision HMI (`dashboard/`).
+  - Unit and API integration test suite covering trigger zone hysteresis, reject scheduling, fail-safe alerts, and HTTP/CSV/JPEG endpoints.
+
+**Decisions**
+- Built a deterministic OpenCV `SyntheticConveyorSource` + `SyntheticBottleDetector` pair so the complete supervision loop, HMI dashboard, and CI tests work cleanly without requiring GPU weights or physical hardware.
+
+**Next**
+- Capture local bottle photos on fixed bench lighting, fine-tune YOLO (`training/train_yolo.py`), and measure real bench latency & confusion matrix on held-out parts.
+
+---
+
 ## Week 1 — 2026-10-02 (in progress)
 
 **Done**
